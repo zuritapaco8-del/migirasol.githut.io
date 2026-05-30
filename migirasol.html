@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Ti 🌻</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Trebuchet MS', sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#fff3b0,#ffd166,#c08552,#8b5e3c);
+}
+
+/* --- CONTENEDOR DEL SOBRE Y LA CARTA --- */
+.contenedor-sobre {
+    position: relative;
+    width: 650px;
+    max-width: 90%;
+    height: 420px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px;
+}
+
+/* --- EL SOBRE --- */
+.sobre {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: #aa7c52;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    z-index: 2;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+/* Solapa superior del sobre */
+.sobre::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 325px solid transparent;
+    border-right: 325px solid transparent;
+    border-top: 210px solid #8e623b;
+    transform-origin: top;
+    transition: transform 0.6s ease-in-out, z-index 0.2s ease;
+    z-index: 4;
+}
+
+@media(max-width: 722px) {
+    .sobre::before {
+        border-left-width: 45vw;
+        border-right-width: 45vw;
+    }
+}
+
+/* Partes laterales e inferior del sobre */
+.sobre::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(35deg, #996e47 48%, transparent 50%),
+                linear-gradient(-35deg, #996e47 48%, transparent 50%),
+                linear-gradient(to top, #865d36, #865d36);
+    border-radius: 15px;
+    z-index: 3;
+}
+
+/* --- CORAZÓN EN EL CENTRO (NUEVO) --- */
+.corazon-sello {
+    position: absolute;
+    top: 190px; /* Posicionado justo en la punta de la solapa */
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 45px;
+    color: #c1121f;
+    z-index: 4; /* Por encima de las capas del sobre */
+    transition: transform 0.6s ease-in-out, opacity 0.4s ease;
+    cursor: pointer;
+    user-select: none;
+}
+
+/* --- TU CARTA ORIGINAL --- */
+.carta{
+    width: 92%;
+    height: 90%;
+    background:rgba(255,255,255,.96);
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 0 20px rgba(0,0,0,.15);
+    
+    position: absolute;
+    z-index: 1;
+    transform: translateY(0);
+    transition: transform 0.8s ease-in-out, z-index 0.4s ease;
+    max-height: 550px;
+    overflow-y: auto; 
+}
+
+h1{
+    color:#8b4513;
+    margin-bottom:20px;
+    font-size:2.5rem;
+}
+
+p{
+    font-size:1.2rem;
+    color:#5a3d2b;
+    line-height:1.8;
+}
+
+.firma{
+    margin-top:20px;
+    color:#c1121f;
+    font-size:1.4rem;
+    font-weight:bold;
+}
+
+.emoji{
+    position:absolute;
+    font-size:30px;
+    animation:flotar linear infinite;
+}
+
+/* --- ANIMACIÓN AL PASAR EL MOUSE O TOCAR --- */
+.contenedor-sobre:hover .sobre,
+.contenedor-sobre:active .sobre {
+    overflow: visible;
+}
+
+.contenedor-sobre:hover .sobre::before,
+.contenedor-sobre:active .sobre::before {
+    transform: rotateX(180deg);
+    z-index: 0;
+    border-top-color: #aa7c52;
+}
+
+/* El corazón se desvanece suavemente al abrirse para no estorbar la lectura */
+.contenedor-sobre:hover .corazon-sello,
+.contenedor-sobre:active .corazon-sello {
+    transform: translate(-50%, -100px) scale(0);
+    opacity: 0;
+}
+
+.contenedor-sobre:hover .carta,
+.contenedor-sobre:active .carta {
+    transform: translateY(-280px);
+    z-index: 5;
+    height: auto;
+}
+
+@keyframes flotar{
+    from{
+        transform:translateY(100vh) rotate(0deg);
+    }
+    to{
+        transform:translateY(-120px) rotate(360deg);
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="contenedor-sobre">
+    
+    <div class="sobre"></div>
+    
+    <div class="corazon-sello">❤️</div>
+
+    <div class="carta">
+        <h1>🌻 Para Ti Mi girasol🌻</h1>
+
+        <p>
+            Tal vez sea muy pronto para decirlo, pero ya no quiero guardármelo.
+            Me encanta conocerte, hablar contigo y descubrir cada detalle de ti.
+            <br><br>
+            No sé qué vaya a pasar mañana, pero sí sé que me gustaría seguir
+            escribiendo esta historia contigo y convertir todos estos sentimientos
+            en algo bonito.
+            <br><br>
+            No quiero perder la oportunidad de decirte lo que siento:
+            me gustaría seguir construyendo algo bonito contigo, compartir momentos,
+            risas, sueños y ver hasta dónde nos puede llevar esta conexión tan linda.
+            <br>
+            Tal vez sea pronto, pero mi corazón ya no quiere quedarse solo en las palabras. 
+            Me gustaría verte como algo más que una persona que estoy conociendo;
+            me gustaría que poco a poco pudiéramos convertirnos en algo bonito, en algo real
+            Porque entre tantas personas, mis ojos siguen buscándote a ti. ❤️
+        </p>
+
+        <div class="firma">
+            Con mucho cariño, tu ing en sistemas 🤎
+        </div>
+    </div>
+
+</div>
+
+<script>
+const emojis = ["🌻","❤️","🤎","🌻","❤️","🤎"];
+
+for(let i=0;i<40;i++){
+    let e = document.createElement("div");
+    e.className = "emoji";
+    e.innerHTML = emojis[Math.floor(Math.random()*emojis.length)];
+    e.style.left = Math.random()*100 + "vw";
+    e.style.animationDuration = (6 + Math.random()*8) + "s";
+    e.style.fontSize = (20 + Math.random()*25) + "px"; 
+    document.body.appendChild(e);
+}
+</script>
+
+</body>
+</html>
